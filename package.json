@@ -1,0 +1,30 @@
+{
+  "name": "m3-w1-d3-assignment-wc",
+  "version": "1.0.0",
+  "description": "my week 3 day 3 node assignment",
+  "homepage": "https://github.com/NEEEMO-LIO/m3-w1-d3-assignment-WC#readme",
+  "bugs": {
+    "url": "https://github.com/NEEEMO-LIO/m3-w1-d3-assignment-WC/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NEEEMO-LIO/m3-w1-d3-assignment-WC.git"
+  },
+  "license": "ISC",
+  "author": "Ningmo Liu",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "watch": "nodemon ./start.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "express": "^5.1.0",
+    "express-validator": "^7.3.0",
+    "pug": "^3.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

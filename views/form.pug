@@ -1,0 +1,14 @@
+extends layout
+
+block content
+  if errors && errors.length
+    ul(style='color:red')
+      each err in errors
+        li= err.msg
+
+  form(action='/' method='POST')
+    label(for='name') Name:
+    input(type='text' id='name' name='name' value=(data && data.name) || '')
+    label(for='email') Email:
+    input(type='email' id='email' name='email' value=(data && data.email) || '')
+    input(type='submit' value='Submit')

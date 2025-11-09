@@ -1,7 +1,17 @@
 doctype html
 html
   head
-    title= title
+    title #{title}
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+
+
+    link(rel='stylesheet', href='/css/bootstrap.min.css')
+    script(src='/js/bootstrap.bundle.min.js')
+
+    link(rel='stylesheet', href='/css/styles.css')
+
   body
-    h1 My Amazing App
-    block content
+    div.container.listing-reg.mt-4
+      h1.text-center.mb-4 My Amazing App
+      block content

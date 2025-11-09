@@ -1,6 +1,16 @@
 const express = require('express');
+const mongoose = require('mongoose');
+const path = require('path');
+const auth = require('http-auth');
 const router = express.Router();
 const { check, validationResult } = require('express-validator');
+
+const Registration = mongoose.model('Registration');
+
+const basic = auth.basic({
+  realm: 'Private Area',
+  file: path.join(__dirname, '../users.htpasswd'),
+});
 
 // GET form
 router.get('/', (req, res) => {
@@ -15,10 +25,20 @@ router.post(
       check('email').isLength({ min: 1 }).withMessage('Please enter an email'),
     ],
     function (req, res) {
-      console.log('req.body =', req.body);  // ← 打印一下
+      console.log('req.body =', req.body);  
       const errors = validationResult(req);
       if (errors.isEmpty()) {
-        return res.send('Thank you for your registration!');
+        const registration = new Registration(req.body);   
+      
+        return registration.save()
+          .then(() => {
+            console.log('registration saved:', req.body);
+            res.send('Thank you for your registration!');
+          })
+          .catch((err) => {
+            console.log(err);
+            res.send('Sorry! Something went wrong.');
+          });
       }
       return res.render('form', {
         title: 'Registration Form',
@@ -27,5 +47,21 @@ router.post(
       });
     }
   );
+
+
+  router.get('/registrations', basic.check((req, res) => {
+    Registration.find()
+      .then((registrations) => {
+        res.render('index', {
+          title: 'Listing registrations',
+          registrations,
+        });
+      })
+      .catch((err) => {
+        console.log(err);
+        res.send('Sorry! Something went wrong.');
+      });
+  }));
+  
 
 module.exports = router;
